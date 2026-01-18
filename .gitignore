@@ -1,0 +1,9 @@
+interpreter
+main
+a.out
+*.exe
+
+*.o
+
+.vscode/
+.DS_Store

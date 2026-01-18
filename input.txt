@@ -1,0 +1,71 @@
+/\ definim structura produs \/
+struct Produs
+start
+   Z id!
+   Z pret!
+end
+
+/\ functie recursiva \/
+fun factorial(n) -> Z
+start
+   if n <= 1 do
+      return = 1!
+   done
+   return = n * factorial(n-1)!
+end
+
+/\ verificare stoc simpla \/
+fun verifica_stoc(cantitate) -> str
+start
+   match cantitate with
+   | 0 -> return = 'epuizat'!
+   | 100 -> return = 'plin'!
+   | _ -> return = 'disponibil'!
+   done
+end
+
+main()
+start
+   Print('Verificam vectorii:\n')!
+   
+   var numere = [10, 20, 30]!
+   Print('Initial: ', numere, '\n')!
+
+   numere.push(40)!
+   numere.push(50)!
+   Print('Dupa adaugare: ', numere, '\n')!
+   
+   numere.pop()!
+   Print('Dupa stergere prim element: ', numere, '\n')!
+   
+   Print('Lungimea e: ', numere.len(), '\n')!
+
+   Print('\nModificam elemente:\n')!
+   Print('Elementul 1 era: ', numere[1], '\n')!
+   numere[1] = 999!
+   Print('Acum este: ', numere[1], '\n')!
+
+   Print('\nCalculam suma:\n')!
+   var i = 0!
+   var suma = 0!
+   
+   while i < numere.len() do
+      suma = suma + numere[i]!
+      i = i + 1!
+   done
+   Print('Suma totala: ', suma, '\n')!
+
+   Print('\nTestam structuri si functii:\n')!
+   var p = Produs()!
+   p.id = 1!
+   p.pret = 500!
+   
+   Print('Pret produs: ', p.pret, '\n')!
+   Print('Factorial de 5: ', factorial(5), '\n')!
+
+   Print('\nVerificam stocul:\n')!
+   Print('Pentru 0 bucati: ', verifica_stoc(0), '\n')!
+   Print('Pentru 50 bucati: ', verifica_stoc(50), '\n')!
+   
+   Print('\nGata!\n')!
+end
